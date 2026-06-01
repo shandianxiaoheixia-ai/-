@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>业务系统访问引导</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            text-align: center;
+            padding: 60px 20px;
+            margin: 0;
+            background-color: #f7f8fa;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .tip {
+            color: #666;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #07c160;
+            color: #fff;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        // 这里是你被拦截的原链接，已经帮你填好了
+        const targetUrl = "https://zcnrt99shlf8.aiforce.cloud/app/app_4k0gyr58j7wb4/dashboard";
+
+        function openPage() {
+            const ua = navigator.userAgent.toLowerCase();
+            if (ua.indexOf('micromessenger') !== -1) {
+                // 微信内：只显示引导，不自动跳转
+                document.getElementById("wx-tip").style.display = "block";
+            } else {
+                // 其他浏览器直接打开目标链接
+                window.location.href = targetUrl;
+            }
+        }
+    </script>
+</head>
+<body onload="openPage()">
+    <div class="container">
+        <h2>业务系统访问引导</h2>
+        <div id="wx-tip" style="display: none;" class="tip">
+            微信内无法直接访问该系统，请点击右上角「...」<br>
+            选择「在浏览器打开」即可正常访问。
+        </div>
+        <button class="btn" onclick="alert('请点击右上角的“...”，选择“在浏览器打开”')">
+            我知道了
+        </button>
+    </div>
+</body>
+</html>
